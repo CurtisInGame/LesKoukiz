@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koukiz – Collection & Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF7F50;
+    --orange-dark: #e8613a;
+    --orange-light: #FFB347;
+    --yellow: #FFD700;
+    --bg: #1a0a00;
+    --bg2: #2a1200;
+    --bg3: #3a1c00;
+    --card: #2e1505;
+    --card2: #3d1f08;
+    --text: #fff8f0;
+    --text-muted: #c99a72;
+    --green: #4CAF50;
+    --red: #ff4d4d;
+    --purple: #c084fc;
+    --blue: #60a5fa;
+    --teal: #34d399;
+    --gold: #fbbf24;
+    --shadow: 0 4px 24px rgba(255,127,80,0.25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    background-image: radial-gradient(ellipse at 20% 20%, #3d1500 0%, transparent 60%),
+                      radial-gradient(ellipse at 80% 80%, #200a00 0%, transparent 60%);
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, var(--bg2), var(--bg3));
+    border-bottom: 3px solid var(--orange);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 32px rgba(255,127,80,0.3);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, var(--orange-light), var(--orange), #ff4500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+  }
+  .coins-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card2);
+    border: 2px solid var(--orange);
+    border-radius: 50px;
+    padding: 8px 18px;
+    box-shadow: var(--shadow);
+  }
+  .coin-icon { font-size: 1.4rem; animation: spin 4s linear infinite; }
+  @keyframes spin { 0%,100%{transform:rotateY(0deg)} 50%{transform:rotateY(180deg)} }
+  .coins-amount { font-family: 'Fredoka One', cursive; font-size: 1.4rem; color: var(--yellow); }
+  .header-right { display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+  .tickets-pill {
+    background: var(--card2);
+    border: 1px solid #f97316;
+    border-radius: 50px;
+    padding: 4px 14px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .tickets-pill b { color: #f97316; font-family:'Fredoka One',cursive; }
+  .next-bonus { font-size: 0.7rem; color: var(--text-muted); }
+
+  /* NAV */
+  nav {
+    display: flex;
+    gap: 3px;
+    padding: 14px 20px 0;
+    background: var(--bg2);
+    border-bottom: 2px solid var(--bg3);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    padding: 9px 16px;
+    border-radius: 10px 10px 0 0;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: var(--card); color: var(--orange-light); }
+  .tab-btn.active { background: var(--card2); color: var(--orange); border-bottom: 3px solid var(--orange); }
+
+  /* MAIN */
+  main { padding: 22px; max-width: 1100px; margin: 0 auto; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+  h2 { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: var(--orange); margin-bottom: 18px; letter-spacing: 1px; }
+  h3 { font-family: 'Fredoka One', cursive; font-size: 1.05rem; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 12px; }
+
+  /* SHOP SECTION DIVIDER */
+  .shop-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 26px 0 16px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.05rem;
+    color: var(--orange-light);
+  }
+  .shop-divider::before, .shop-divider::after {
+    content:''; flex:1; height:1px; background: linear-gradient(to right, transparent, var(--bg3));
+  }
+  .shop-divider::before { background: linear-gradient(to right, transparent, var(--orange)); opacity:.3; }
+  .shop-divider::after  { background: linear-gradient(to left,  transparent, var(--orange)); opacity:.3; }
+
+  /* CARDS */
+  .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 10px; }
+  .bhox-card {
+    background: linear-gradient(135deg, var(--card), var(--card2));
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid transparent;
+  }
+  .bhox-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(255,127,80,0.3); }
+  .bhox-card.classique { border-color: #888; }
+  .bhox-card.evolue    { border-color: var(--blue); }
+  .bhox-card.extra     { border-color: var(--gold); }
+  .bhox-card.ticket    { border-color: #f97316; }
+  .bhox-card::before {
+    content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+    opacity:0; transition:opacity 0.3s; pointer-events:none;
+  }
+  .bhox-card.classique::before { background: radial-gradient(circle, rgba(136,136,136,0.08) 0%, transparent 60%); }
+  .bhox-card.evolue::before    { background: radial-gradient(circle, rgba(96,165,250,0.08) 0%, transparent 60%); }
+  .bhox-card.extra::before     { background: radial-gradient(circle, rgba(251,191,36,0.08) 0%, transparent 60%); }
+  .bhox-card.ticket::before    { background: radial-gradient(circle, rgba(249,115,22,0.1) 0%, transparent 60%); }
+  .bhox-card:hover::before { opacity:1; }
+  .bhox-emoji { font-size: 3.8rem; margin-bottom: 10px; display: block; }
+  .bhox-name  { font-family: 'Fredoka One', cursive; font-size: 1.4rem; margin-bottom: 6px; }
+  .bhox-card.classique .bhox-name { color: #ccc; }
+  .bhox-card.evolue    .bhox-name { color: var(--blue); }
+  .bhox-card.extra     .bhox-name { color: var(--gold); }
+  .bhox-card.ticket    .bhox-name { color: #f97316; }
+  .bhox-desc    { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; }
+  .bhox-rarities{ font-size: 0.75rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.7; }
+  .bhox-price   { font-family: 'Fredoka One', cursive; font-size: 1.25rem; color: var(--yellow); margin-bottom: 12px; }
+  .btn-buy {
+    width:100%; padding:11px; border:none; border-radius:12px;
+    font-family:'Fredoka One',cursive; font-size:1.05rem; letter-spacing:1px;
+    cursor:pointer; transition:all 0.2s;
+  }
+  .bhox-card.classique .btn-buy { background: linear-gradient(135deg, #666, #999); color:#fff; }
+  .bhox-card.evolue    .btn-buy { background: linear-gradient(135deg, #2563eb, #60a5fa); color:#fff; }
+  .bhox-card.extra     .btn-buy { background: linear-gradient(135deg, #b45309, #fbbf24); color:#1a0a00; }
+  .bhox-card.ticket    .btn-buy { background: linear-gradient(135deg, #c2410c, #f97316); color:#fff; }
+  .btn-buy:hover { transform:scale(1.03); filter:brightness(1.1); }
+  .btn-buy:active { transform:scale(0.97); }
+  .btn-buy:disabled { opacity:0.4; cursor:not-allowed; transform:none; filter:none; }
+
+  /* OPENING OVERLAY */
+  .bhox-opening {
+    position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999;
+    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:18px;
+  }
+  .opening-box { font-size:6rem; }
+  @keyframes shake { 0%,100%{transform:rotate(0)} 20%{transform:rotate(-10deg)} 40%{transform:rotate(10deg)} 60%{transform:rotate(-8deg)} 80%{transform:rotate(8deg)} }
+  @keyframes glow  { from{filter:brightness(1)} to{filter:brightness(2) drop-shadow(0 0 40px gold)} }
+  .opening-result {
+    background:var(--card2); border-radius:24px; padding:30px 44px;
+    text-align:center; border:3px solid var(--orange); transform:scale(0);
+  }
+  @keyframes popIn { to{transform:scale(1)} }
+  .opening-result .koukiz-emoji { font-size:5rem; display:block; margin-bottom:10px; }
+  .opening-result .koukiz-name  { font-family:'Fredoka One',cursive; font-size:2rem; color:var(--orange); }
+  .opening-result .koukiz-rarity{ font-size:1rem; margin-top:6px; }
+  .opening-result .koukiz-value { font-size:0.88rem; color:var(--text-muted); margin-top:4px; }
+  .btn-close-opening {
+    margin-top:14px; padding:12px 32px; border:none;
+    background:var(--orange); color:white; font-family:'Fredoka One',cursive;
+    font-size:1.05rem; border-radius:50px; cursor:pointer; transform:scale(0);
+  }
+
+  /* REWARDS */
+  .rewards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-bottom:28px; }
+  .reward-card {
+    background:linear-gradient(135deg,var(--card),var(--card2));
+    border-radius:20px; padding:28px 22px; text-align:center;
+    border:2px solid var(--bg3); position:relative; overflow:hidden;
+  }
+  .reward-card.hourly { border-color:var(--orange); }
+  .reward-card.daily  { border-color:var(--gold); }
+  .reward-icon   { font-size:3.2rem; display:block; margin-bottom:10px; }
+  .reward-title  { font-family:'Fredoka One',cursive; font-size:1.4rem; margin-bottom:6px; }
+  .reward-card.hourly .reward-title { color:var(--orange); }
+  .reward-card.daily  .reward-title { color:var(--gold); }
+  .reward-amount { font-family:'Fredoka One',cursive; font-size:2rem; color:var(--yellow); margin-bottom:8px; }
+  .reward-countdown { font-size:0.82rem; color:var(--text-muted); margin-bottom:16px; min-height:18px; }
+  .btn-claim {
+    width:100%; padding:12px; border:none; border-radius:12px;
+    font-family:'Fredoka One',cursive; font-size:1.05rem; cursor:pointer; transition:all 0.2s;
+  }
+  .reward-card.hourly .btn-claim { background:linear-gradient(135deg,var(--orange-dark),var(--orange)); color:white; }
+  .reward-card.daily  .btn-claim { background:linear-gradient(135deg,#b45309,var(--gold)); color:#1a0a00; }
+  .btn-claim:hover { transform:scale(1.03); filter:brightness(1.1); }
+  .btn-claim:disabled { opacity:0.4; cursor:not-allowed; transform:none; filter:none; }
+  .reward-badge {
+    position:absolute; top:10px; right:10px;
+    background:var(--green); color:white; font-size:0.65rem; font-weight:800;
+    padding:3px 10px; border-radius:20px; letter-spacing:1px; display:none;
+  }
+  .reward-history-box { background:var(--card); border-radius:16px; padding:18px; border:1px solid var(--bg3); }
+
+  /* COMBAT */
+  .combat-alert {
+    background:var(--card2); border-radius:14px; padding:20px;
+    text-align:center; margin-bottom:18px; display:none;
+  }
+  .combat-alert .ca-icon  { font-size:2.2rem; margin-bottom:6px; }
+  .combat-alert .ca-title { font-family:'Fredoka One',cursive; font-size:1.15rem; margin-bottom:4px; }
+  .combat-alert .ca-sub   { font-size:0.82rem; color:var(--text-muted); }
+  .select-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+    gap:8px; max-height:260px; overflow-y:auto; padding:2px; margin-bottom:20px;
+  }
+  .sel-btn {
+    background:var(--card); border:2px solid var(--bg3);
+    border-radius:12px; padding:10px 6px; text-align:center;
+    cursor:pointer; transition:all 0.2s; color:var(--text); font-family:'Nunito',sans-serif;
+  }
+  .sel-btn:hover { border-color:var(--orange); background:var(--card2); }
+  .sel-btn.picked { border-color:var(--orange); background:var(--card2); }
+  .sel-btn .se  { font-size:1.9rem; display:block; }
+  .sel-btn .sn  { font-size:0.74rem; font-weight:700; margin-top:2px; }
+  .sel-btn .sr  { font-size:0.62rem; margin-top:1px; }
+  .arena {
+    display:grid; grid-template-columns:1fr auto 1fr;
+    gap:14px; align-items:center; margin-bottom:20px;
+  }
+  .fighter {
+    background:var(--card); border-radius:18px; padding:20px 14px;
+    text-align:center; border:2px dashed var(--bg3); min-height:190px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    transition:all 0.2s;
+  }
+  .fighter.has  { border-style:solid; border-color:var(--orange); }
+  .fighter.betted { border-color:var(--yellow); box-shadow:0 0 18px rgba(255,215,0,0.3); }
+  .fighter .fe  { font-size:3rem; }
+  .fighter .fn  { font-family:'Fredoka One',cursive; font-size:1rem; }
+  .fighter .fr  { font-size:0.72rem; }
+  .fighter .fph { color:var(--text-muted); font-size:0.85rem; }
+  .vs { font-family:'Fredoka One',cursive; font-size:2.5rem; color:var(--red); text-align:center; text-shadow:0 0 20px rgba(255,77,77,0.5); }
+  .combat-ctrl { background:var(--card2); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+  .bet-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .bet-row label { color:var(--text-muted); font-size:0.88rem; }
+  .bet-sel {
+    background:var(--card); color:var(--text); border:2px solid var(--orange);
+    border-radius:10px; padding:8px 12px; font-family:'Nunito',sans-serif; font-size:0.88rem;
+    cursor:pointer; flex:1; min-width:160px;
+  }
+  .bet-sel:disabled { opacity:0.4; }
+  .btn-fight {
+    width:100%; padding:14px; border:none;
+    background:linear-gradient(135deg, #7f1d1d, var(--red));
+    color:white; font-family:'Fredoka One',cursive; font-size:1.25rem;
+    letter-spacing:2px; border-radius:14px; cursor:pointer; transition:all 0.2s;
+  }
+  .btn-fight:hover { filter:brightness(1.15); transform:scale(1.02); }
+  .btn-fight:disabled { opacity:0.4; cursor:not-allowed; transform:none; filter:none; }
+
+  /* COMBAT RESULT OVERLAY */
+  .combat-overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:999;
+    display:none; align-items:center; justify-content:center; flex-direction:column; gap:16px;
+  }
+  .cr-card { background:var(--card2); border-radius:22px; padding:34px 44px; text-align:center; max-width:460px; width:90%; }
+  .cr-card.win  { border:3px solid var(--green); }
+  .cr-card.lose { border:3px solid var(--red); }
+  .cr-icon  { font-size:4rem; display:block; margin-bottom:10px; }
+  .cr-title { font-family:'Fredoka One',cursive; font-size:2rem; margin-bottom:8px; }
+  .cr-card.win  .cr-title { color:var(--green); }
+  .cr-card.lose .cr-title { color:var(--red); }
+  .cr-detail { font-size:0.9rem; color:var(--text-muted); margin-bottom:6px; line-height:1.7; }
+  .cr-coins  { font-family:'Fredoka One',cursive; font-size:1.6rem; margin:10px 0; }
+  .cr-card.win  .cr-coins { color:var(--yellow); }
+  .cr-card.lose .cr-coins { color:var(--red); }
+  .btn-close-cr {
+    margin-top:8px; padding:12px 34px; border:none;
+    background:var(--orange); color:white; font-family:'Fredoka One',cursive;
+    font-size:1.05rem; border-radius:50px; cursor:pointer;
+  }
+
+  /* COLLECTION */
+  .cstats { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+  .chip { background:var(--card2); border-radius:50px; padding:5px 14px; font-size:0.8rem; color:var(--text-muted); border:1px solid var(--bg3); }
+  .chip span { color:var(--orange-light); font-weight:700; }
+  .col-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(185px,1fr)); gap:12px; }
+  .kcard {
+    background:var(--card); border-radius:14px; padding:16px 12px;
+    text-align:center; border:2px solid var(--bg3); transition:transform 0.2s, border-color 0.2s;
+  }
+  .kcard:hover { transform:translateY(-3px); border-color:var(--orange); }
+  .kcard .ke  { font-size:2.6rem; display:block; margin-bottom:6px; }
+  .kcard .kn  { font-family:'Fredoka One',cursive; font-size:0.95rem; margin-bottom:3px; }
+  .kcard .kr  { font-size:0.7rem; font-weight:700; letter-spacing:1px; margin-bottom:8px; }
+  .kcard .kv  { font-size:0.77rem; color:var(--text-muted); margin-bottom:9px; }
+  .btn-sell {
+    width:100%; padding:7px; border:none;
+    background:linear-gradient(135deg,#1a5c1a,#4CAF50);
+    color:white; border-radius:8px; font-family:'Fredoka One',cursive;
+    font-size:0.85rem; cursor:pointer; transition:all 0.2s;
+  }
+  .btn-sell:hover { filter:brightness(1.15); transform:scale(1.03); }
+  .empty { text-align:center; padding:50px; color:var(--text-muted); font-size:1rem; }
+  .empty .big { font-size:3.5rem; display:block; margin-bottom:10px; }
+
+  .rarity-classique { color:#aaa; }
+  .rarity-rare { color:var(--teal); }
+  .rarity-evolue { color:var(--blue); }
+  .rarity-collector { color:var(--purple); }
+  .rarity-super-collector { color:#f472b6; }
+  .rarity-og { color:var(--gold); }
+  .b-classique { border-color:#555 !important; }
+  .b-rare { border-color:var(--teal) !important; }
+  .b-evolue { border-color:var(--blue) !important; }
+  .b-collector { border-color:var(--purple) !important; }
+  .b-super-collector { border-color:#f472b6 !important; }
+  .b-og { border-color:var(--gold) !important; }
+
+  /* LOG */
+  .log-box { background:var(--card); border-radius:14px; padding:14px; max-height:480px; overflow-y:auto; border:1px solid var(--bg3); }
+  .le { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:7px; margin-bottom:5px; font-size:0.85rem; animation:sli 0.3s ease; }
+  @keyframes sli { from{transform:translateX(-8px);opacity:0} to{transform:none;opacity:1} }
+  .le:nth-child(odd) { background:var(--card2); }
+  .le.buy    { border-left:3px solid var(--orange); }
+  .le.sell   { border-left:3px solid var(--green); }
+  .le.bonus  { border-left:3px solid var(--yellow); }
+  .le.combat { border-left:3px solid var(--red); }
+  .le.ticket { border-left:3px solid #f97316; }
+  .lt { color:var(--text-muted); font-size:0.72rem; min-width:50px; }
+  .le-empty { text-align:center; color:var(--text-muted); padding:36px; font-size:0.88rem; }
+
+  /* TOAST */
+  .toast {
+    position:fixed; bottom:22px; right:22px;
+    background:var(--card2); border:2px solid var(--orange);
+    color:var(--text); padding:12px 18px; border-radius:12px;
+    font-family:'Fredoka One',cursive; font-size:0.95rem;
+    z-index:9999; animation:ti 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    max-width:280px; box-shadow:var(--shadow);
+  }
+  @keyframes ti { from{transform:translateX(100px);opacity:0} to{transform:none;opacity:1} }
+  .toast.hide { animation:to 0.3s ease forwards; }
+  @keyframes to { to{transform:translateX(100px);opacity:0} }
+
+  /* RARITY GUIDE */
+  .rarity-guide { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .rg-chip { background:var(--card2); border-radius:10px; padding:9px 14px; border-width:1px; border-style:solid; font-size:0.82rem; }
+
+  ::-webkit-scrollbar { width:5px; }
+  ::-webkit-scrollbar-track { background:var(--bg2); }
+  ::-webkit-scrollbar-thumb { background:var(--orange); border-radius:3px; }
+
+  @media(max-width:600px) {
+    header { flex-direction:column; align-items:flex-start; }
+    .arena { grid-template-columns:1fr; }
+    .vs { text-align:center; }
+    .shop-grid { grid-template-columns:1fr; }
+    main { padding:14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:baseline;gap:10px">
+    <div class="logo">🌀 KOUKIZ</div>
+    <span style="font-family:'Nunito',sans-serif;font-size:0.74rem;color:var(--text-muted);font-weight:600;letter-spacing:1px">by curtisingame</span>
+  </div>
+  <div class="header-right">
+    <div class="coins-display">
+      <span class="coin-icon">🪙</span>
+      <span class="coins-amount" id="coinsDisplay">0</span>
+      <span style="color:var(--text-muted);font-size:0.82rem"> pièces</span>
+    </div>
+    <div class="tickets-pill">🎟️ Tickets : <b id="ticketsDisplay">0</b></div>
+    <div class="next-bonus" id="nextBonus">⏰ Auto-bonus dans --:--</div>
+  </div>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="switchTab('shop',this)">🛒 Shop</button>
+  <button class="tab-btn" onclick="switchTab('rewards',this)">🎁 Récompenses</button>
+  <button class="tab-btn" onclick="switchTab('combat',this)">⚔️ Combat</button>
+  <button class="tab-btn" onclick="switchTab('collection',this)">📦 Collection</button>
+  <button class="tab-btn" onclick="switchTab('log',this)">📜 Journal</button>
+</nav>
+
+<main>
+
+  <!-- ======================== SHOP ======================== -->
+  <div id="tab-shop" class="tab-content active">
+    <h2>🛒 Shop</h2>
+
+    <div class="shop-divider">📦 Bhox de Koukiz</div>
+    <div class="shop-grid">
+      <div class="bhox-card classique">
+        <span class="bhox-emoji">📦</span>
+        <div class="bhox-name">Bhox Classique</div>
+        <div class="bhox-desc">Koukiz Classiques uniquement. Parfait pour commencer !</div>
+        <div class="bhox-rarities">Noumeh · Nessih · Momimo · Loubibilou · Proum · Zoula</div>
+        <div class="bhox-price">🪙 70 pièces</div>
+        <button class="btn-buy" id="btn-classique" onclick="buyBhox('classique')">Ouvrir la Bhox</button>
+      </div>
+      <div class="bhox-card evolue">
+        <span class="bhox-emoji">🎁</span>
+        <div class="bhox-name">Bhox Évolué</div>
+        <div class="bhox-desc">Koukiz Rares & Évolués. Les chances sont meilleures !</div>
+        <div class="bhox-rarities">Dumik · Pabopablo · Roulirouleh · Mis · Eyya · Nim<br>Womimi · Oulimi · Mam · Klakik · Erereroh · Claklash · Misokah · Supeh</div>
+        <div class="bhox-price">🪙 250 pièces</div>
+        <button class="btn-buy" id="btn-evolue" onclick="buyBhox('evolue')">Ouvrir la Bhox</button>
+      </div>
+      <div class="bhox-card extra">
+        <span class="bhox-emoji">✨</span>
+        <div class="bhox-name">Bhox Extra</div>
+        <div class="bhox-desc">Les plus rares ! Collector, Super Collector & OG.</div>
+        <div class="bhox-rarities">Moli · Éloigneh · Dineh (OG) · Spidermadopté<br>Kalk · Pomdehter · Behjeloul · Arreetaah · Cheh</div>
+        <div class="bhox-price">🪙 320 pièces</div>
+        <button class="btn-buy" id="btn-extra" onclick="buyBhox('extra')">Ouvrir la Bhox</button>
+      </div>
+    </div>
+
+    <div class="shop-divider">🎟️ Tickets de Combat</div>
+    <div class="shop-grid" style="max-width:340px">
+      <div class="bhox-card ticket">
+        <span class="bhox-emoji">🎟️</span>
+        <div class="bhox-name">Ticket de Combat</div>
+        <div class="bhox-desc">Fais combattre deux de tes Koukiz et mise sur le vainqueur !</div>
+        <div class="bhox-rarities">✅ Victoire → +85 🪙<br>❌ Défaite → −35 🪙</div>
+        <div class="bhox-price">🪙 45 pièces</div>
+        <button class="btn-buy" id="btn-ticket" onclick="buyTicket()">Acheter un Ticket</button>
+      </div>
+    </div>
+
+    <div style="margin-top:26px">
+      <h3>📖 Guide des Raretés</h3>
+      <div class="rarity-guide">
+        <div class="rg-chip" style="border-color:#555"><span class="rarity-classique">⚪ Classique</span> · 10 🪙</div>
+        <div class="rg-chip" style="border-color:var(--teal)"><span class="rarity-rare">🟢 Rare</span> · 30 🪙</div>
+        <div class="rg-chip" style="border-color:var(--blue)"><span class="rarity-evolue">🔵 Évolué</span> · 50 🪙</div>
+        <div class="rg-chip" style="border-color:var(--purple)"><span class="rarity-collector">🟣 Collector</span> · 100 🪙</div>
+        <div class="rg-chip" style="border-color:#f472b6"><span class="rarity-super-collector">🌸 Super Collector</span> · 200 🪙</div>
+        <div class="rg-chip" style="border-color:var(--gold)"><span class="rarity-og">⭐ OG</span> · 150 🪙</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== REWARDS ======================== -->
+  <div id="tab-rewards" class="tab-content">
+    <h2>🎁 Récompenses</h2>
+    <p style="color:var(--text-muted);margin-bottom:22px;font-size:0.9rem">Réclame tes pièces gratuites toutes les heures et tous les jours !</p>
+    <div class="rewards-grid">
+      <div class="reward-card hourly">
+        <div class="reward-badge" id="badgeHourly">✓ RÉCLAMÉ</div>
+        <span class="reward-icon">⏰</span>
+        <div class="reward-title">Bonus Horaire</div>
+        <div class="reward-amount">+10 🪙</div>
+        <div class="reward-countdown" id="cdHourly">Chargement…</div>
+        <button class="btn-claim" id="btnHourly" onclick="claimHourly()" disabled>Réclamer</button>
+      </div>
+      <div class="reward-card daily">
+        <div class="reward-badge" id="badgeDaily">✓ RÉCLAMÉ</div>
+        <span class="reward-icon">☀️</span>
+        <div class="reward-title">Bonus Journalier</div>
+        <div class="reward-amount">+100 🪙</div>
+        <div class="reward-countdown" id="cdDaily">Chargement…</div>
+        <button class="btn-claim" id="btnDaily" onclick="claimDaily()" disabled>Réclamer</button>
+      </div>
+    </div>
+    <div class="reward-history-box">
+      <h3 style="margin-bottom:12px">📋 Historique des récompenses</h3>
+      <div id="rewardHistory"><span style="color:var(--text-muted);font-size:0.85rem">Aucune récompense réclamée pour l'instant.</span></div>
+    </div>
+  </div>
+
+  <!-- ======================== COMBAT ======================== -->
+  <div id="tab-combat" class="tab-content">
+    <h2>⚔️ Arena de Combat</h2>
+
+    <div class="combat-alert" id="alertNotEnough" style="border:2px solid var(--red)">
+      <div class="ca-icon">😔</div>
+      <div class="ca-title" style="color:var(--red)">Il te faut au moins 2 Koukiz !</div>
+      <div class="ca-sub">Ouvre des Bhox dans le Shop pour agrandir ta collection.</div>
+    </div>
+    <div class="combat-alert" id="alertNoTicket" style="border:2px solid #f97316">
+      <div class="ca-icon">🎟️</div>
+      <div class="ca-title" style="color:#f97316">Pas de ticket de combat !</div>
+      <div class="ca-sub">Achète un ticket dans le Shop pour 45 🪙.</div>
+    </div>
+
+    <div id="combatUI">
+      <div style="background:var(--card2);border-radius:10px;padding:11px 16px;margin-bottom:18px;font-size:0.83rem;color:var(--text-muted);border-left:3px solid var(--orange)">
+        ℹ️ Sélectionne 2 Koukiz, mise sur l'un d'eux. <span style="color:var(--green)">+85 🪙 si victoire</span> · <span style="color:var(--red)">−35 🪙 si défaite</span>. Coûte 1 ticket 🎟️.
+      </div>
+      <h3>Choisis tes 2 combattants :</h3>
+      <div class="select-grid" id="selectGrid"></div>
+
+      <div class="arena">
+        <div class="fighter" id="slot1">
+          <span style="font-size:2.5rem">❓</span>
+          <div class="fph">Combattant 1</div>
+          <div style="font-size:0.72rem;color:var(--text-muted)">Clique ci-dessus</div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="fighter" id="slot2">
+          <span style="font-size:2.5rem">❓</span>
+          <div class="fph">Combattant 2</div>
+          <div style="font-size:0.72rem;color:var(--text-muted)">Clique ci-dessus</div>
+        </div>
+      </div>
+
+      <div class="combat-ctrl">
+        <div class="bet-row">
+          <label>🎰 Je mise sur :</label>
+          <select class="bet-sel" id="betSel" onchange="onBetChange()" disabled>
+            <option value="">— Choisis un combattant —</option>
+          </select>
+        </div>
+        <button class="btn-fight" id="btnFight" onclick="startCombat()" disabled>⚔️ LANCER LE COMBAT ! ⚔️</button>
+        <div style="text-align:center;font-size:0.75rem;color:var(--text-muted)">🎟️ Tickets disponibles : <span id="tickCombat">0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== COLLECTION ======================== -->
+  <div id="tab-collection" class="tab-content">
+    <h2>📦 Ma Collection</h2>
+    <div class="cstats">
+      <div class="chip">Total : <span id="sTotal">0</span></div>
+      <div class="chip">Valeur : <span id="sVal">0</span> 🪙</div>
+      <div class="chip">⚪ <span id="sCl">0</span></div>
+      <div class="chip">🟢 <span id="sRa">0</span></div>
+      <div class="chip">🔵 <span id="sEv">0</span></div>
+      <div class="chip">🟣 <span id="sCo">0</span></div>
+      <div class="chip">🌸 <span id="sSC">0</span></div>
+      <div class="chip">⭐ <span id="sOG">0</span></div>
+    </div>
+    <div class="col-grid" id="colGrid">
+      <div class="empty" id="emptyMsg"><span class="big">📭</span>Tu n'as pas encore de Koukiz.<br>Va au shop pour ouvrir des Bhox !</div>
+    </div>
+  </div>
+
+  <!-- ======================== LOG ======================== -->
+  <div id="tab-log" class="tab-content">
+    <h2>📜 Journal</h2>
+    <div class="log-box" id="logBox"><div class="le-empty">Aucune action pour l'instant…</div></div>
+  </div>
+
+</main>
+
+<!-- OPENING OVERLAY -->
+<div class="bhox-opening" id="openingOverlay" style="display:none">
+  <div class="opening-box" id="openingBox">📦</div>
+  <div class="opening-result" id="openingResult">
+    <span class="koukiz-emoji" id="okEmoji"></span>
+    <div class="koukiz-name"  id="okName"></div>
+    <div class="koukiz-rarity" id="okRarity"></div>
+    <div class="koukiz-value"  id="okValue"></div>
+    <button class="btn-close-opening" onclick="closeOpening()">Super ! 🎉</button>
+  </div>
+</div>
+
+<!-- COMBAT RESULT OVERLAY -->
+<div class="combat-overlay" id="combatOverlay">
+  <div class="cr-card" id="crCard">
+    <span class="cr-icon"  id="crIcon"></span>
+    <div  class="cr-title" id="crTitle"></div>
+    <div  class="cr-detail" id="crDetail"></div>
+    <div  class="cr-coins" id="crCoins"></div>
+    <button class="btn-close-cr" onclick="closeCombat()">OK !</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const KDATA = {
+  classique:[
+    {name:'Noumeh',    emoji:'🦊',rarity:'classique',value:10},
+    {name:'Nessih',    emoji:'🐸',rarity:'classique',value:10},
+    {name:'Momimo',    emoji:'🐼',rarity:'classique',value:10},
+    {name:'Loubibilou',emoji:'🐰',rarity:'classique',value:10},
+    {name:'Proum',     emoji:'🐻',rarity:'classique',value:10},
+    {name:'Zoula',     emoji:'🐱',rarity:'classique',value:10},
+  ],
+  evolue:[
+    {name:'Dumik',      emoji:'🦅',rarity:'rare',  value:30},
+    {name:'Pabopablo',  emoji:'🦜',rarity:'rare',  value:30},
+    {name:'Roulirouleh',emoji:'🦎',rarity:'rare',  value:30},
+    {name:'Claklash',   emoji:'🦋',rarity:'rare',  value:30},
+    {name:'Misokah',    emoji:'🐠',rarity:'rare',  value:30},
+    {name:'Mis',        emoji:'🐺',rarity:'evolue',value:50},
+    {name:'Eyya',       emoji:'🦁',rarity:'evolue',value:50},
+    {name:'Nim',        emoji:'🐯',rarity:'evolue',value:50},
+    {name:'Womimi',     emoji:'🦊',rarity:'evolue',value:50},
+    {name:'Oulimi',     emoji:'🦄',rarity:'evolue',value:50},
+    {name:'Mam',        emoji:'🐉',rarity:'evolue',value:50},
+    {name:'Klakik',     emoji:'🦕',rarity:'evolue',value:50},
+    {name:'Erereroh',   emoji:'🦖',rarity:'evolue',value:50},
+    {name:'Supeh',      emoji:'🦸',rarity:'evolue',value:50},
+  ],
+  extra:[
+    {name:'Moli',         emoji:'🌟',rarity:'collector',       value:100},
+    {name:'Éloigneh',     emoji:'🪐',rarity:'collector',       value:100},
+    {name:'Spidermadopté',emoji:'🕷️',rarity:'collector',       value:100},
+    {name:'Kalk',         emoji:'💎',rarity:'collector',       value:100},
+    {name:'Pomdehter',    emoji:'🍎',rarity:'collector',       value:100},
+    {name:'Behjeloul',    emoji:'🔮',rarity:'collector',       value:100},
+    {name:'Arreetaah',    emoji:'⚡',rarity:'super-collector', value:200},
+    {name:'Cheh',         emoji:'🌈',rarity:'super-collector', value:200},
+    {name:'Dineh',        emoji:'👑',rarity:'og',              value:150},
+  ]
+};
+
+const PRICES = {classique:70,evolue:250,extra:320};
+const BEMOJIS = {classique:'📦',evolue:'🎁',extra:'✨'};
+const TICKET_PRICE = 45;
+
+const RLABELS = {
+  classique:        '⚪ Classique',
+  rare:             '🟢 Rare',
+  evolue:           '🔵 Évolué',
+  collector:        '🟣 Collector',
+  'super-collector':'🌸 Super Collector',
+  og:               '⭐ OG'
+};
+
+const RPOWER = {classique:1, rare:2, evolue:3, collector:4, 'super-collector':5, og:4.5};
+
+// ============================================================
+// STATE
+// ============================================================
+let S = {
+  coins: 100, tickets: 0, inventory: [],
+  log: [], lastBonus: Date.now(),
+  lastHourlyClaim: 0, lastDailyClaim: 0,
+  rewardHistory: []
+};
+
+let f1 = null, f2 = null;
+
+// ============================================================
+// STORAGE
+// ============================================================
+function load() {
+  try {
+    const saved = localStorage.getItem('koukiz_v3');
+    if (saved) { S = {...S, ...JSON.parse(saved)}; applyOffline(); }
+  } catch(e) {}
+}
+function save() { localStorage.setItem('koukiz_v3', JSON.stringify(S)); }
+
+function applyOffline() {
+  const now = Date.now();
+  const hrs = Math.floor((now - (S.lastBonus||now)) / 3600000);
+  if (hrs > 0) {
+    S.coins += hrs * 10;
+    S.lastBonus += hrs * 3600000;
+    addLog('bonus', `+${hrs*10} pièces (${hrs}h hors-ligne) 🎁`);
+    save();
+  }
+}
+
+// ============================================================
+// DISPLAY
+// ============================================================
+function updateDisplay() {
+  document.getElementById('coinsDisplay').textContent  = S.coins;
+  document.getElementById('ticketsDisplay').textContent = S.tickets;
+  document.getElementById('tickCombat').textContent    = S.tickets;
+  document.getElementById('btn-classique').disabled    = S.coins < 70;
+  document.getElementById('btn-evolue').disabled       = S.coins < 250;
+  document.getElementById('btn-extra').disabled        = S.coins < 320;
+  document.getElementById('btn-ticket').disabled       = S.coins < TICKET_PRICE;
+}
+
+// ============================================================
+// TIMERS
+// ============================================================
+function startTimers() {
+  setInterval(() => {
+    const now = Date.now();
+    // Auto passive hourly
+    if (now - S.lastBonus >= 3600000) {
+      S.coins += 10;
+      S.lastBonus = now;
+      addLog('bonus', '+10 pièces automatiques 🪙');
+      save(); updateDisplay();
+      showToast('⏰ +10 pièces bonus automatique !');
+    }
+    // Countdown header
+    const rem = 3600000 - (now - S.lastBonus);
+    const m = Math.floor(rem/60000), sc = Math.floor((rem%60000)/1000);
+    document.getElementById('nextBonus').textContent =
+      `⏰ Auto-bonus dans ${String(m).padStart(2,'0')}:${String(sc).padStart(2,'0')}`;
+    // Reward countdowns
+    updateRewardCDs();
+  }, 1000);
+}
+
+function updateRewardCDs() {
+  const now = Date.now();
+  // Hourly
+  const hr = 3600000 - (now - (S.lastHourlyClaim||0));
+  const bh = document.getElementById('btnHourly');
+  if (hr <= 0) {
+    document.getElementById('cdHourly').textContent = '✅ Disponible maintenant !';
+    bh.disabled = false; document.getElementById('badgeHourly').style.display='none';
+  } else {
+    const hm=Math.floor(hr/60000), hs=Math.floor((hr%60000)/1000);
+    document.getElementById('cdHourly').textContent = `⏳ Dans ${String(hm).padStart(2,'0')}:${String(hs).padStart(2,'0')}`;
+    bh.disabled = true; document.getElementById('badgeHourly').style.display='block';
+  }
+  // Daily
+  const dr = 86400000 - (now - (S.lastDailyClaim||0));
+  const bd = document.getElementById('btnDaily');
+  if (dr <= 0) {
+    document.getElementById('cdDaily').textContent = '✅ Disponible maintenant !';
+    bd.disabled = false; document.getElementById('badgeDaily').style.display='none';
+  } else {
+    const dh=Math.floor(dr/3600000), dm=Math.floor((dr%3600000)/60000);
+    document.getElementById('cdDaily').textContent = `⏳ Dans ${dh}h ${String(dm).padStart(2,'0')}min`;
+    bd.disabled = true; document.getElementById('badgeDaily').style.display='block';
+  }
+}
+
+// ============================================================
+// CLAIMS
+// ============================================================
+function claimHourly() {
+  if (Date.now() - (S.lastHourlyClaim||0) < 3600000) return;
+  S.coins += 10; S.lastHourlyClaim = Date.now();
+  pushRewardHistory('⏰','Bonus Horaire','+10 🪙');
+  addLog('bonus','Bonus horaire réclamé : +10 🪙');
+  save(); updateDisplay(); showToast('⏰ +10 🪙 réclamés !');
+}
+function claimDaily() {
+  if (Date.now() - (S.lastDailyClaim||0) < 86400000) return;
+  S.coins += 100; S.lastDailyClaim = Date.now();
+  pushRewardHistory('☀️','Bonus Journalier','+100 🪙');
+  addLog('bonus','Bonus journalier réclamé : +100 🪙');
+  save(); updateDisplay(); showToast('☀️ +100 🪙 réclamés !');
+}
+function pushRewardHistory(icon, label, amount) {
+  const now = new Date();
+  const time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} ${now.toLocaleDateString('fr-FR')}`;
+  S.rewardHistory = S.rewardHistory || [];
+  S.rewardHistory.unshift({icon,label,amount,time});
+  if (S.rewardHistory.length > 30) S.rewardHistory.pop();
+  renderRewardHistory();
+}
+function renderRewardHistory() {
+  const el = document.getElementById('rewardHistory');
+  if (!S.rewardHistory || !S.rewardHistory.length) {
+    el.innerHTML = '<span style="color:var(--text-muted);font-size:0.85rem">Aucune récompense pour l\'instant.</span>';
+    return;
+  }
+  el.innerHTML = S.rewardHistory.map(r=>`
+    <div style="display:flex;gap:10px;align-items:center;padding:7px 10px;background:var(--card);border-radius:8px;margin-bottom:5px">
+      <span style="font-size:1.1rem">${r.icon}</span>
+      <span style="flex:1;font-size:0.85rem">${r.label}</span>
+      <span style="color:var(--yellow);font-weight:700;font-size:0.85rem">${r.amount}</span>
+      <span style="color:var(--text-muted);font-size:0.7rem">${r.time}</span>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// SHOP
+// ============================================================
+function buyBhox(type) {
+  const price = PRICES[type];
+  if (S.coins < price) { showToast('❌ Pas assez de pièces !'); return; }
+  S.coins -= price;
+  const pool = KDATA[type];
+  const k = {...pool[Math.floor(Math.random()*pool.length)], id: Date.now()+Math.random()};
+  S.inventory.push(k);
+  addLog('buy',`Bhox ${type} → ${k.emoji} ${k.name} (${RLABELS[k.rarity]}) −${price} 🪙`);
+  save(); updateDisplay(); renderCollection(); refreshCombatUI();
+  showOpening(type, k);
+}
+
+function buyTicket() {
+  if (S.coins < TICKET_PRICE) { showToast('❌ Pas assez de pièces !'); return; }
+  S.coins -= TICKET_PRICE;
+  S.tickets = (S.tickets||0) + 1;
+  addLog('ticket',`Ticket de combat acheté −${TICKET_PRICE} 🪙 🎟️`);
+  save(); updateDisplay(); refreshCombatUI();
+  showToast('🎟️ Ticket acheté !');
+}
+
+// ============================================================
+// OPENING OVERLAY
+// ============================================================
+function showOpening(type, k) {
+  const ov = document.getElementById('openingOverlay');
+  const box = document.getElementById('openingBox');
+  const res = document.getElementById('openingResult');
+  const closeBtn = document.querySelector('.btn-close-opening');
+  box.textContent = BEMOJIS[type];
+  document.getElementById('okEmoji').textContent = k.emoji;
+  document.getElementById('okName').textContent  = k.name;
+  document.getElementById('okRarity').className  = 'koukiz-rarity rarity-'+k.rarity;
+  document.getElementById('okRarity').textContent = RLABELS[k.rarity];
+  document.getElementById('okValue').textContent  = `Valeur : ${k.value} 🪙`;
+  box.style.animation = 'none'; res.style.animation = 'none';
+  res.style.transform = 'scale(0)'; closeBtn.style.animation = 'none'; closeBtn.style.transform = 'scale(0)';
+  ov.style.display = 'flex';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    box.style.animation    = 'shake 0.5s ease, glow 0.5s ease 0.5s forwards';
+    res.style.animation    = 'popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.8s forwards';
+    closeBtn.style.animation = 'popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) 1.2s forwards';
+  }));
+}
+function closeOpening() { document.getElementById('openingOverlay').style.display='none'; }
+
+// ============================================================
+// COMBAT
+// ============================================================
+function refreshCombatUI() {
+  const hasEnough = S.inventory.length >= 2;
+  const hasTicket = (S.tickets||0) > 0;
+  document.getElementById('alertNotEnough').style.display = (!hasEnough) ? 'block' : 'none';
+  document.getElementById('alertNoTicket').style.display  = (hasEnough && !hasTicket) ? 'block' : 'none';
+  document.getElementById('combatUI').style.display       = (hasEnough && hasTicket) ? 'block' : 'none';
+  if (hasEnough && hasTicket) { buildSelectGrid(); updateSlots(); updateBetSel(); updateFightBtn(); }
+}
+
+function buildSelectGrid() {
+  const g = document.getElementById('selectGrid');
+  g.innerHTML = '';
+  S.inventory.forEach(k => {
+    const b = document.createElement('button');
+    const isF1 = f1 && String(f1.id)===String(k.id);
+    const isF2 = f2 && String(f2.id)===String(k.id);
+    b.className = 'sel-btn' + (isF1||isF2?' picked':'');
+    b.innerHTML = `<span class="se">${k.emoji}</span><div class="sn">${k.name}</div><div class="sr rarity-${k.rarity}">${RLABELS[k.rarity]}</div>`;
+    b.onclick = () => pickFighter(k);
+    g.appendChild(b);
+  });
+}
+
+function pickFighter(k) {
+  const id = String(k.id);
+  if (f1 && String(f1.id)===id) f1 = null;
+  else if (f2 && String(f2.id)===id) f2 = null;
+  else if (!f1) f1 = k;
+  else if (!f2) f2 = k;
+  else { f1=f2; f2=k; }
+  buildSelectGrid(); updateSlots(); updateBetSel(); updateFightBtn();
+}
+
+function updateSlots() {
+  const s1 = document.getElementById('slot1');
+  const s2 = document.getElementById('slot2');
+  const betId = document.getElementById('betSel').value;
+  const renderSlot = (el, k) => {
+    if (k) {
+      const isBet = String(k.id)===betId;
+      el.className = 'fighter has' + (isBet?' betted':'');
+      el.innerHTML = `<span class="fe">${k.emoji}</span><div class="fn">${k.name}</div><div class="fr rarity-${k.rarity}">${RLABELS[k.rarity]}</div>`;
+    } else {
+      el.className = 'fighter';
+      el.innerHTML = `<span style="font-size:2.5rem">❓</span><div class="fph">Combattant ${el.id==='slot1'?1:2}</div><div style="font-size:0.72rem;color:var(--text-muted)">Clique ci-dessus</div>`;
+    }
+  };
+  renderSlot(s1, f1); renderSlot(s2, f2);
+}
+
+function updateBetSel() {
+  const sel = document.getElementById('betSel');
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">— Mise sur un combattant —</option>';
+  if (f1) sel.innerHTML += `<option value="${f1.id}">${f1.emoji} ${f1.name}</option>`;
+  if (f2) sel.innerHTML += `<option value="${f2.id}">${f2.emoji} ${f2.name}</option>`;
+  sel.disabled = !f1 || !f2;
+  // Restore previous selection if still valid
+  if (prev && (f1&&String(f1.id)===prev || f2&&String(f2.id)===prev)) sel.value = prev;
+}
+
+function onBetChange() { updateSlots(); updateFightBtn(); }
+
+function updateFightBtn() {
+  const ready = f1 && f2 && document.getElementById('betSel').value !== '';
+  document.getElementById('btnFight').disabled = !ready;
+}
+
+function startCombat() {
+  if (!f1 || !f2 || (S.tickets||0) < 1) return;
+  const betId = document.getElementById('betSel').value;
+  if (!betId) { showToast('❌ Choisis sur qui miser !'); return; }
+
+  S.tickets -= 1;
+
+  const p1 = RPOWER[f1.rarity]||1, p2 = RPOWER[f2.rarity]||1;
+  let wc1 = p1/(p1+p2);
+  wc1 = Math.min(0.82, Math.max(0.18, wc1)); // upset always possible
+
+  const f1wins = Math.random() < wc1;
+  const winner = f1wins ? f1 : f2;
+  const loser  = f1wins ? f2 : f1;
+  const betWon = String(winner.id) === String(betId);
+  const change = betWon ? 85 : -35;
+  S.coins = Math.max(0, S.coins + change);
+
+  addLog('combat', `⚔️ ${f1.emoji}${f1.name} vs ${f2.emoji}${f2.name} → ${winner.emoji}${winner.name} gagne ! ${betWon?'+85 🪙 🎉':'-35 🪙 😢'}`);
+  save(); updateDisplay();
+
+  // Show overlay
+  const card = document.getElementById('crCard');
+  document.getElementById('crIcon').textContent   = betWon ? '🏆' : '💔';
+  document.getElementById('crTitle').textContent  = betWon ? 'TU AS GAGNÉ !' : 'TU AS PERDU…';
+  document.getElementById('crDetail').innerHTML   =
+    `${f1.emoji} <b>${f1.name}</b> <span style="color:var(--text-muted)">(${RLABELS[f1.rarity]})</span> vs ${f2.emoji} <b>${f2.name}</b> <span style="color:var(--text-muted)">(${RLABELS[f2.rarity]})</span><br><br>🏆 Vainqueur : ${winner.emoji} <b>${winner.name}</b>`;
+  document.getElementById('crCoins').textContent  = betWon ? '+85 🪙' : '-35 🪙';
+  card.className = 'cr-card ' + (betWon?'win':'lose');
+  document.getElementById('combatOverlay').style.display = 'flex';
+
+  f1 = null; f2 = null;
+}
+
+function closeCombat() {
+  document.getElementById('combatOverlay').style.display = 'none';
+  refreshCombatUI();
+}
+
+// ============================================================
+// COLLECTION
+// ============================================================
+function renderCollection() {
+  const grid = document.getElementById('colGrid');
+  const empty = document.getElementById('emptyMsg');
+  const c = {classique:0,rare:0,evolue:0,collector:0,'super-collector':0,og:0};
+  let tv = 0;
+  S.inventory.forEach(k=>{ c[k.rarity]=(c[k.rarity]||0)+1; tv+=k.value; });
+  document.getElementById('sTotal').textContent = S.inventory.length;
+  document.getElementById('sVal').textContent   = tv;
+  document.getElementById('sCl').textContent    = c.classique;
+  document.getElementById('sRa').textContent    = c.rare;
+  document.getElementById('sEv').textContent    = c.evolue;
+  document.getElementById('sCo').textContent    = c.collector;
+  document.getElementById('sSC').textContent    = c['super-collector'];
+  document.getElementById('sOG').textContent    = c.og;
+  [...grid.querySelectorAll('.kcard')].forEach(x=>x.remove());
+  if (!S.inventory.length) { empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  S.inventory.forEach(k => {
+    const d = document.createElement('div');
+    d.className = `kcard b-${k.rarity}`;
+    d.innerHTML = `
+      <span class="ke">${k.emoji}</span>
+      <div class="kn">${k.name}</div>
+      <div class="kr rarity-${k.rarity}">${RLABELS[k.rarity]}</div>
+      <div class="kv">Valeur : ${k.value} 🪙</div>
+      <button class="btn-sell" onclick="sellKoukiz('${k.id}')">Vendre</button>
+    `;
+    grid.appendChild(d);
+  });
+}
+
+function sellKoukiz(id) {
+  const idx = S.inventory.findIndex(k=>String(k.id)===String(id));
+  if (idx===-1) return;
+  const k = S.inventory[idx];
+  S.inventory.splice(idx,1);
+  S.coins += k.value;
+  if (f1 && String(f1.id)===String(id)) f1 = null;
+  if (f2 && String(f2.id)===String(id)) f2 = null;
+  addLog('sell', `Vendu ${k.emoji} ${k.name} +${k.value} 🪙`);
+  save(); updateDisplay(); renderCollection(); refreshCombatUI();
+  showToast(`💰 +${k.value} 🪙 pour ${k.name} !`);
+}
+
+// ============================================================
+// LOG
+// ============================================================
+function addLog(type, msg) {
+  const now = new Date();
+  const time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  S.log.unshift({type,msg,time});
+  if (S.log.length > 100) S.log.pop();
+  renderLog();
+}
+function renderLog() {
+  const box = document.getElementById('logBox');
+  if (!S.log.length) { box.innerHTML='<div class="le-empty">Aucune action pour l\'instant…</div>'; return; }
+  const ic={buy:'📦',sell:'💰',bonus:'⏰',combat:'⚔️',ticket:'🎟️'};
+  box.innerHTML = S.log.map(l=>`
+    <div class="le ${l.type}">
+      <span class="lt">${l.time}</span>
+      <span style="font-size:1rem">${ic[l.type]||'📝'}</span>
+      <span>${l.msg}</span>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (tab==='combat') refreshCombatUI();
+  if (tab==='rewards') { renderRewardHistory(); updateRewardCDs(); }
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const ex = document.querySelector('.toast');
+  if (ex) ex.remove();
+  const t = document.createElement('div');
+  t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>{ t.classList.add('hide'); setTimeout(()=>t.remove(),300); },2500);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+load();
+updateDisplay();
+renderCollection();
+renderLog();
+renderRewardHistory();
+updateRewardCDs();
+startTimers();
+</script>
+</body>
+</html>
